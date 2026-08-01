@@ -40,3 +40,6 @@ vim.cmd.colorscheme("catppuccin")
 
 -- Default all folds to open.
 vim.o.foldlevel = 99
+
+-- Load plugins script.
+require("plugins")
