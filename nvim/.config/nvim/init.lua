@@ -14,3 +14,14 @@ vim.o.shiftwidth = 4
 vim.o.winborder = "rounded"
 -- Make floating windows more seamless by matching highlight.
 vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
+
+-- Autocmd for enabling treesitter in supported buffers.
+vim.api.nvim_create_autocmd("FileType", {
+	callback = function(ev)
+		local language = vim.treesitter.language.get_lang(ev.match)
+		if not vim.treesitter.language.add(language) then
+			return
+		end
+		vim.treesitter.start()
+	end
+})
