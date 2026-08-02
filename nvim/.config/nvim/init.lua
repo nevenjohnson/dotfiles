@@ -2,7 +2,19 @@
 -- changing colorschemes.
 vim.api.nvim_create_autocmd("ColorScheme", {
 	callback = function()
-		vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
+		local groups = {
+			"Normal",
+			"NormalFloat",
+			"FloatBorder",
+			"Pmenu", -- This is used with lsp popups.
+			"PmenuBorder",
+			"PmenuKind",
+			"PmenuExtra",
+		}
+		for _, hl_group in ipairs(groups) do
+			-- Use update = true to not override the foreground.
+			vim.api.nvim_set_hl(0, hl_group, { bg = "none", update = true })
+		end
 	end
 })
 
@@ -17,8 +29,7 @@ vim.o.shiftwidth = 4
 
 -- Give floating windows a rounded border so they stand out from the background.
 vim.o.winborder = "rounded"
--- Make floating windows more seamless by matching highlight.
-vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
+vim.o.pumborder = "rounded" -- This is for popups like completions.
 
 -- Autocmd for enabling treesitter in supported buffers.
 vim.api.nvim_create_autocmd("FileType", {
@@ -40,6 +51,10 @@ vim.cmd.colorscheme("catppuccin")
 
 -- Default all folds to open.
 vim.o.foldlevel = 99
+
+-- Display signs in number column. Saves some screen space and prevents annoying
+-- popping in/out of sign column.
+vim.o.signcolumn = "number"
 
 -- Load plugins script.
 require("plugins")
