@@ -4,6 +4,7 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 	callback = function()
 		local groups = {
 			"Normal",
+			"NormalNC",
 			"NormalFloat",
 			"FloatBorder",
 			"Pmenu", -- This is used with lsp popups.
@@ -46,9 +47,6 @@ vim.api.nvim_create_autocmd("FileType", {
 	end
 })
 
--- Set colorscheme.
-vim.cmd.colorscheme("catppuccin")
-
 -- Default all folds to open.
 vim.o.foldlevel = 99
 
@@ -58,3 +56,6 @@ vim.o.signcolumn = "number"
 
 -- Load plugins script.
 require("plugins")
+
+-- Set colorscheme. Do this after plugins in case colorscheme comes from plugin.
+vim.cmd.colorscheme("catppuccin")

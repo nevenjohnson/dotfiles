@@ -6,6 +6,7 @@ vim.pack.add({
 	gh("nvim-treesitter/nvim-treesitter"),
 	gh("neovim/nvim-lspconfig"),
 	gh("mason-org/mason.nvim"),
+	gh("catppuccin/nvim"), -- Unfortunately better than the built in version.
 })
 
 -- Per-plugin configuration.
@@ -19,5 +20,5 @@ for _, server in ipairs(servers) do
 	vim.lsp.enable(server)
 end
 
--- Setup Mason. This is required per README.
+-- Set up Mason. This is required per README.
 require("mason").setup()
