@@ -7,6 +7,7 @@ vim.pack.add({
 	gh("neovim/nvim-lspconfig"),
 	gh("mason-org/mason.nvim"),
 	gh("catppuccin/nvim"), -- Unfortunately better than the built in version.
+	gh("ibhagwan/fzf-lua"),
 })
 
 -- Per-plugin configuration.
@@ -22,3 +23,17 @@ end
 
 -- Set up Mason. This is required per README.
 require("mason").setup()
+
+-- Set up fzf-lua.
+local fzf = require("fzf-lua")
+fzf.setup({
+	fzf_colors = true, -- Make colorscheme match.
+})
+
+-- Keybinds for fzf-lua.
+vim.keymap.set("n", "<Leader>ff", fzf.files)
+vim.keymap.set("n", "<Leader>fg", fzf.live_grep)
+vim.keymap.set("n", "<Leader>fp", fzf.oldfiles)
+vim.keymap.set("n", "<Leader>fb", fzf.buffers)
+vim.keymap.set("n", "<Leader>fa", fzf.builtin)
+vim.keymap.set("n", "<Leader>fr", fzf.resume)
