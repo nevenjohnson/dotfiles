@@ -1,5 +1,10 @@
--- Show terminal background color.
-vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
+-- Show terminal background color. Make this an autocommand so it applies when
+-- changing colorschemes.
+vim.api.nvim_create_autocmd("ColorScheme", {
+	callback = function()
+		vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
+	end
+})
 
 -- Enable line numbers. Use both normal and relative numbers.
 vim.o.number = true
@@ -25,3 +30,6 @@ vim.api.nvim_create_autocmd("FileType", {
 		vim.treesitter.start()
 	end
 })
+
+-- Set colorscheme.
+vim.cmd.colorscheme("catppuccin")
