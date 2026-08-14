@@ -66,7 +66,19 @@ vim.api.nvim_create_autocmd("LspAttach", {
 				true,
 				cli.id,
 				ev.buf,
-				{ autotrigger = true }
+				{
+					autotrigger = true,
+					-- Avoid columns in completion window being too long.
+					convert = function(item)
+						local abbr = item.label
+						abbr = #abbr > 25 and abbr:sub(1, 24) .. "…" or abbr
+
+						local menu = item.detail or ""
+						menu = #menu > 25 and menu:sub(1, 24) .. "…" or menu
+
+						return { abbr = abbr, menu = menu }
+					end
+				}
 			)
 			-- Prevent automatically inserting completions.
 			vim.opt.completeopt:append("noinsert")
