@@ -54,6 +54,30 @@ vim.o.foldlevel = 99
 -- popping in/out of sign column.
 vim.o.signcolumn = "number"
 
+-- Enable LSP autocompletion. Much of this is borrowed from :h lsp-attach.
+vim.api.nvim_create_autocmd("LspAttach", {
+	callback = function(ev)
+		local cli = assert(vim.lsp.get_client_by_id(ev.data.client_id))
+		if cli:supports_method("textDocument/completion") then
+			local chars = {}
+			for i = 32, 126 do table.insert(chars, string.char(i)) end
+			cli.server_capabilities.completionProvider.triggerCharacters = chars
+			vim.lsp.completion.enable(
+				true,
+				cli.id,
+				ev.buf,
+				{ autotrigger = true }
+			)
+			-- Prevent automatically inserting completions.
+			vim.opt.completeopt:append("noinsert")
+		end
+	end,
+})
+
+-- Configure size of completion popup.
+vim.o.pumheight = 10
+vim.o.pummaxwidth = 100
+
 -- Load plugins script.
 require("plugins")
 
