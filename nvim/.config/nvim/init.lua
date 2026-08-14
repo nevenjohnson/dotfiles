@@ -28,8 +28,15 @@ vim.api.nvim_create_autocmd("FileType", {
 			return
 		end
 		vim.treesitter.start()
+
+		-- Enable treesitter folding.
+		vim.opt_local.foldmethod = "expr"
+		vim.opt_local.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
 	end
 })
 
 -- Set colorscheme.
 vim.cmd.colorscheme("catppuccin")
+
+-- Default all folds to open.
+vim.o.foldlevel = 99
