@@ -8,6 +8,7 @@ vim.pack.add({
 	gh("mason-org/mason.nvim"),
 	gh("catppuccin/nvim"), -- Unfortunately better than the built in version.
 	gh("ibhagwan/fzf-lua"),
+	gh("tpope/vim-sleuth"),
 })
 
 -- Per-plugin configuration.
