@@ -9,7 +9,7 @@
 Example:
 ```bash
 $ cd
-$ git clone https://github.com/Crypt1cG/dotfiles.git
+$ git clone https://github.com/nevenjohnson/dotfiles.git
 $ cd dotfiles
 $ stow nvim
 ```
