@@ -80,8 +80,14 @@ vim.api.nvim_create_autocmd("LspAttach", {
 					end
 				}
 			)
-			-- Prevent automatically inserting completions.
-			vim.opt.completeopt:append("noinsert")
+			-- Prevent automatically selecting completions.
+			vim.opt.completeopt:append("noselect")
+			-- Remap tab to go through autocomplete when window is open.
+			vim.keymap.set("i", "<Tab>", function()
+				return vim.fn.pumvisible() == 1 and "<C-n>" or "<Tab>"
+			end, { expr = true })
+			-- Shift tab is simpler because it doesn't do anything by default.
+			vim.keymap.set("i", "<S-Tab>", "<C-p>")
 		end
 	end,
 })
