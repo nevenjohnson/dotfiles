@@ -29,6 +29,9 @@ require("mason").setup()
 local fzf = require("fzf-lua")
 fzf.setup({
 	fzf_colors = true, -- Make colorscheme match.
+	defaults = {
+		no_ignore = true,
+	},
 })
 
 -- Keybinds for fzf-lua.
