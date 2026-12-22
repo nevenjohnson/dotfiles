@@ -59,15 +59,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
 	callback = function(ev)
 		local cli = assert(vim.lsp.get_client_by_id(ev.data.client_id))
 		if cli:supports_method("textDocument/completion") then
-			local chars = {}
-			for i = 32, 126 do table.insert(chars, string.char(i)) end
-			cli.server_capabilities.completionProvider.triggerCharacters = chars
 			vim.lsp.completion.enable(
 				true,
 				cli.id,
 				ev.buf,
 				{
-					autotrigger = true,
+					autotrigger = false,
 					-- Avoid columns in completion window being too long.
 					convert = function(item)
 						local abbr = item.label
@@ -82,6 +79,10 @@ vim.api.nvim_create_autocmd("LspAttach", {
 			)
 			-- Prevent automatically selecting completions.
 			vim.opt.completeopt:append("noselect")
+			vim.opt.completeopt:append("fuzzy")
+			-- Enable autocomplete
+			vim.opt.complete = "o"
+			vim.opt.autocomplete = true
 			-- Remap tab to go through autocomplete when window is open.
 			vim.keymap.set("i", "<Tab>", function()
 				return vim.fn.pumvisible() == 1 and "<C-n>" or "<Tab>"
